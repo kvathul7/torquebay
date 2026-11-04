@@ -1,0 +1,82 @@
+{
+  "name": "torquebay",
+  "productName": "TorqueBay",
+  "version": "1.0.0",
+  "description": "Workshop management for TorqueBay, ",
+  "author": {
+    "name": "TorqueBay",
+    "email": "support@torquebay.local"
+  },
+  "license": "UNLICENSED",
+  "private": true,
+  "main": "electron/main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "set TB_DEV=1&& electron .",
+    "pack": "electron-builder --dir",
+    "dist": "electron-builder --win --x64"
+  },
+  "devDependencies": {
+    "electron": "^33.4.11",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.torquebay.workshop",
+    "productName": "TorqueBay",
+    "copyright": "Copyright 2026 TorqueBay",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "electron/**/*",
+      "!**/*.map"
+    ],
+    "extraResources": [
+      {
+        "from": "resources/torquebay-backend.jar",
+        "to": "backend/torquebay-backend.jar"
+      },
+      {
+        "from": "runtime",
+        "to": "runtime"
+      }
+    ],
+    "asar": true,
+    "compression": "maximum",
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        }
+      ],
+      "icon": "build/icon.ico",
+      "artifactName": "TorqueBay-Setup-${arch}.exe",
+      "publisherName": "TorqueBay",
+      "legalTrademarks": "TorqueBay"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "allowElevation": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "TorqueBay",
+      "menuCategory": "TorqueBay",
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "installerHeaderIcon": "build/icon.ico",
+      "installerSidebar": "build/installer-sidebar.bmp",
+      "uninstallerSidebar": "build/installer-sidebar.bmp",
+      "deleteAppDataOnUninstall": false,
+      "runAfterFinish": true,
+      "include": "build/installer.nsh",
+      "displayLanguageSelector": false,
+      "language": "1033"
+    },
+    "fileAssociations": [],
+    "protocols": []
+  }
+}

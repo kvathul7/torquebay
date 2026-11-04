@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <linearGradient id="tb" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FF8A3D"/>
+      <stop offset="1" stop-color="#FF5A00"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="#15181D"/>
+  <!-- speed lines running under the car -->
+  <rect x="14" y="58" width="100" height="7" rx="3.5" fill="url(#tb)"/>
+  <rect x="14" y="72" width="64" height="5" rx="2.5" fill="url(#tb)" opacity="0.55"/>
+  <rect x="14" y="83" width="38" height="4" rx="2" fill="url(#tb)" opacity="0.3"/>
+  <!-- stylised car silhouette above the line -->
+  <path d="M22 50 L34 32 Q37 28 42 28 L78 28 Q84 28 88 33 L100 50 Z"
+        fill="none" stroke="#F2F4F7" stroke-width="5" stroke-linejoin="round"/>
+  <circle cx="42" cy="50" r="6" fill="#F2F4F7"/>
+  <circle cx="86" cy="50" r="6" fill="#F2F4F7"/>
+</svg>
