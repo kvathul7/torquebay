@@ -106,7 +106,7 @@ It asserts the refusals as hard as the successes:
 
 | # | Scenario | Result | Evidence |
 |---|---|---|---|
-| 1 | First-time installation | pass | `TorqueBay-Setup-x64.exe /S` installed to `%LOCALAPPDATA%\Programs\TorqueBay`; desktop shortcut, Start Menu entry, uninstaller and registry entry all created |
+| 1 | First-time installation | pass | One-click installer, run by double-click with no arguments: completed in 21 s with no prompts, installed to `%LOCALAPPDATA%\Programs\TorqueBay`, created desktop shortcut, Start Menu entry, uninstaller and registry entry, and launched the app itself |
 | 2 | First-time administrator setup | pass | Wizard opened with **blank** business name and address; admin created; second attempt refused with HTTP 409 |
 | 3 | Login and logout | pass | Correct sign-in returns the session; wrong password returns 401 with a non-specific message; logout clears it |
 | 4 | Application restart | pass | Closed and relaunched from the desktop shortcut; account and all records intact |
@@ -124,8 +124,8 @@ It asserts the refusals as hard as the successes:
 | 16 | PDF generation | pass | Invoice, receipt, quotation and job card all returned valid `%PDF` documents |
 | 17 | Database backup | pass | ZIP written, manifest validated, table count recorded |
 | 18 | Database restore | pass | Safety snapshot taken; data created after the backup gone; data in the backup intact; the paid invoice still PAID |
-| 19 | Update without data loss | pass | Reinstalled over a populated installation: database byte-identical (278,528 bytes before and after), uploads/pdf/backups intact, account and records still present |
-| 20 | Clean uninstall and reinstall | pass | Uninstaller removed the program, shortcut, Start Menu entry and registry entry, and **kept** business data as designed |
+| 19 | Update without data loss | pass | Ran the one-click installer again over a live installation holding real records. Afterwards: signed in with the pre-update password, customer "Pre-Update Customer", vehicle KL99UP1234, business name "Update Test Motors", invoice prefix UTM and the pre-update backup were all still present |
+| 20 | Clean uninstall and reinstall | pass | Uninstaller removed the program files (0 items left), desktop shortcut, Start Menu entry and registry entry, and **kept** all business data including backups |
 
 ---
 
@@ -135,9 +135,10 @@ Performed on this Windows 11 machine, not inferred.
 
 | Check | Result |
 |---|---|
-| Installer type | NSIS, PE32 GUI, 170 MB |
-| Silent install `/S` | succeeds |
-| Install location | `%LOCALAPPDATA%\Programs\TorqueBay` (per-user, no elevation) |
+| Installer type | NSIS one-click (`oneClick: true`), PE32 GUI, 170 MB |
+| Double-click install, no arguments | succeeds in 21 s, zero prompts |
+| Auto-launch after install | yes |
+| Install location | `%LOCALAPPDATA%\Programs\TorqueBay` (per-user, no elevation, not user-selectable) |
 | Bundled Java runtime present | `resources\runtime\bin\javaw.exe` |
 | Bundled service present | `resources\backend\torquebay-backend.jar`, 64.5 MB |
 | Desktop shortcut | `TorqueBay.lnk` → installed exe, with the app icon |
@@ -163,6 +164,32 @@ the interface and answered the health probe. The end user never installs Java.
 | Console window shown | none |
 | Second launch | focuses the existing window instead of starting a second copy |
 | Quit | graceful shutdown, database closed cleanly |
+
+---
+
+## 4a. Uninstall behaviour under the one-click installer
+
+Switching to `oneClick: true` changed one behaviour, recorded here because the
+documentation had to change with it.
+
+electron-builder's one-click uninstaller shows its own confirmation
+("Are you sure you want to uninstall TorqueBay?") and then runs the rest
+non-interactively. `${Silent}` is therefore true inside `customUnInstall`, so
+the custom "Keep your business data?" prompt is **skipped**.
+
+| | Assisted build (`oneClick: false`) | One-click build (shipped) |
+|---|---|---|
+| Uninstall prompts to delete data | yes, defaulting to keep | no prompt |
+| Business data after uninstall | kept unless the user opts out twice | **always kept** |
+| Data during a silent update | kept | kept |
+
+Verified by inspecting the uninstaller's dialogs through the Win32 API and
+confirming the outcome on disk: program files, shortcut, Start Menu entry and
+registry entry all removed; `db`, `uploads`, `pdf` and `backups` all intact.
+
+This is the safer outcome for a workshop, so it was kept rather than worked
+around. A buyer who genuinely wants their records gone deletes
+`%APPDATA%\TorqueBay` by hand, which the user guide explains.
 
 ---
 

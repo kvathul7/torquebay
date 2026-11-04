@@ -110,8 +110,9 @@ folder, in the Windows roaming profile:
 Consequences, by design:
 
 - Updating or reinstalling TorqueBay **never touches business data**.
-- Uninstalling **keeps it**, unless the user explicitly opts in to deletion and
-  then confirms a second time.
+- Uninstalling **always keeps it**. The uninstaller removes only the program.
+  Deleting a workshop's records requires deliberately deleting
+  `%APPDATA%\TorqueBay` by hand.
 - Moving the workshop to a new PC is a folder copy.
 
 ---

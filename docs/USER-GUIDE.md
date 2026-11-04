@@ -9,8 +9,11 @@ Workshop management for vehicle modification and service businesses.
 1. Double-click **TorqueBay-Setup-x64.exe**.
 2. Windows may warn that the publisher is unknown. Choose **More info →
    Run anyway**. (The installer is not code-signed; see your supplier.)
-3. Choose where to install, or accept the default.
-4. Finish. You get a **TorqueBay** icon on the desktop and in the Start Menu.
+3. That is all. There are no further questions — a progress bar runs for
+   about twenty seconds and TorqueBay opens by itself.
+
+You get a **TorqueBay** icon on the desktop and in the Start Menu for every
+launch after that.
 
 You do **not** need Java, Node.js, a database, Docker, or an internet
 connection. Everything the application needs is inside the installer.
@@ -325,11 +328,19 @@ seconds on an older PC.
 
 ## 13. Uninstalling
 
-Settings → Apps → TorqueBay → Uninstall.
+Settings → Apps → TorqueBay → Uninstall. Confirm, and it removes the program,
+the desktop icon and the Start Menu entry.
 
-**Your business data is kept by default.** The uninstaller asks whether to
-delete it and the safe answer is pre-selected. If you say no, reinstalling
-later brings back every customer, invoice and photograph.
+**Your business data is always kept.** The uninstaller never deletes your
+customers, invoices, photographs or backups. Reinstalling TorqueBay later —
+even months later — brings all of it back exactly as it was.
 
-To remove everything, answer **No** to "Keep your business data?" and then
-confirm the second warning. That deletion cannot be undone.
+If you genuinely want everything gone, delete this folder by hand after
+uninstalling:
+
+```
+%APPDATA%\TorqueBay
+```
+
+Paste that into the address bar of File Explorer. **There is no way to undo
+that deletion**, so take a backup first if there is any doubt.

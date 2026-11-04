@@ -39,10 +39,18 @@
 !macroend
 
 !macro customUnInstall
-  ; $APPDATA\TorqueBay holds the database, the customer
-  ; photographs, generated PDFs and every backup. Removing it is the one
-  ; genuinely irreversible thing an uninstaller could do here, so it is
-  ; opt-in and the safe answer is the default.
+  ; $APPDATA\TorqueBay holds the database, the customer photographs, generated
+  ; PDFs and every backup. Removing it is the one genuinely irreversible thing
+  ; an uninstaller could do, so it is opt-in and the safe answer is default.
+  ;
+  ; NOTE on the current build: with "oneClick": true, electron-builder runs the
+  ; uninstaller non-interactively after its own confirmation prompt, so
+  ; ${Silent} is true and this whole block is skipped. The effect is that
+  ; business data is ALWAYS kept, which is the outcome we want anyway - a
+  ; workshop should never lose its records to a mis-click. The block is kept
+  ; because switching back to "oneClick": false restores the prompt, and
+  ; because it guarantees data is never touched during the silent uninstall
+  ; that a one-click UPDATE performs.
   ${IfNot} ${Silent}
     IfFileExists "$APPDATA\TorqueBay\data\*.*" 0 noBusinessData
 
